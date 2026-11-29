@@ -112,7 +112,7 @@ export class KioskApp extends Component {
             return;
         }
         if (query.length < this.config.minChars) {
-            this._showMessage("none", _t("Please type at least %s characters.").replace("%s", this.config.minChars));
+            this._showMessage("hint", _t("Please type at least %s characters.").replace("%s", this.config.minChars));
             return;
         }
         const signal = this._newRequest();
@@ -130,7 +130,7 @@ export class KioskApp extends Component {
                 this.state.view = "results";
                 this.idle.start();
             } else if (result.status === "too_short") {
-                this._showMessage("none", _t("Please type a longer search."));
+                this._showMessage("hint", _t("Please type a longer search."));
             } else {
                 this._showMessage("none", "");
             }

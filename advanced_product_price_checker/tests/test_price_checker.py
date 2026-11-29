@@ -39,6 +39,14 @@ class TestPriceChecker(PriceCheckerCommon, TransactionCase):
         self.config.active = False
         self.assertFalse(Config._ppc_get_by_token(token))
 
+    def test_kiosk_url_several_records(self):
+        other = self.config.copy({'name': 'PPC Second Kiosk'})
+        configs = self.config | other
+        configs.invalidate_recordset(['kiosk_url'])
+        urls = configs.mapped('kiosk_url')
+        self.assertEqual(len(urls), 2, "Reading several kiosks at once must not raise")
+        self.assertTrue(all(url.endswith(config.token) for url, config in zip(urls, configs)))
+
     def test_kiosk_url(self):
         self.assertTrue(self.config.kiosk_url.endswith('/product_checker/token/%s' % self.config.token))
 

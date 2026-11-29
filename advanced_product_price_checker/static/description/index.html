@@ -9,7 +9,7 @@
   <div>
     <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">Odoo 16.0</span>
     <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">Community &amp; Enterprise</span>
-    <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">38 automated tests incl. browser tour</span>
+    <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">48 automated tests incl. browser tours</span>
     <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">Technical name: advanced_product_price_checker</span>
     <span style="display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:6px 14px;margin:0 8px 8px 0;font-size:14px;">LGPL-3</span>
   </div>
@@ -35,6 +35,7 @@
       <li>Pricelist prices are seen in a <b>quotation or the POS</b>, not next to the product.</li>
       <li>Stock per warehouse and per shelf lives in <b>Inventory reports</b>, for back-office users.</li>
       <li>A scanner in a shop has <b>nothing to scan into</b> unless a POS session is open.</li>
+      <li>Promotions (buy X get Y, discount codes) are <b>invisible at the shelf</b>: customers discover them at checkout.</li>
       <li>Self-service screens are <b>single-language</b> and not built for touch.</li>
     </ul>
   </div>
@@ -46,6 +47,7 @@
       <li><b>Several pricelists side by side</b> (e.g. Price and VIP Members) with discount badges.</li>
       <li>A <b>real-time stock breakdown</b> per warehouse or location, plus a variants &times; warehouses matrix.</li>
       <li>Works with <b>hardware scanners, the device camera</b> and an <b>on-screen keyboard</b>.</li>
+      <li><b>Running promotions</b> appear on the product they apply to, with their condition, reward and code.</li>
       <li>A <b>language switcher</b> with translated products, keyboards and right-to-left layout.</li>
     </ul>
   </div>
@@ -103,6 +105,15 @@
 
 <div style="margin:44px 0 0;">
   <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 5</div>
+  <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">Running promotions, right on the product</h3>
+  <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">With the <b>Promotions &amp; Loyalty</b> app installed, an <b>Offers</b> box lists the programs that apply to the selected variant: <b>Buy X Get Y</b>, <b>Promotions</b>, <b>Discount Codes</b> and <b>Next Order Coupons</b>. Each offer shows the program name, what to buy and what you get (&ldquo;Buy 2 &rarr; Get Stainless Water Bottle 750&nbsp;ml free&rdquo;, &ldquo;Spend 100.00&nbsp;&euro; or more &rarr; 10% off your order&rdquo;), the code to type at checkout and the end date. Offers follow the variant matrix, respect program dates, company, usage limits, and are written in the kiosk language. Coupons, gift cards, eWallets and loyalty cards are not shown.</p>
+  <img src="ppc_15_offers.png" alt="Offers box with a buy X get Y offer and a discount code" style="width:100%;margin-bottom:22px;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
+  <img src="ppc_16_offers_ar.png" alt="Offers box in Arabic with a dated promotion" style="width:100%;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
+  <div style="background:#f4fbfb;border-left:4px solid #017E84;border-radius:8px;padding:16px 20px;font-size:15px;line-height:1.6;margin-top:14px;"><b>Settings</b> (kiosk form &rsaquo; <b>Pricing</b> tab &rsaquo; <b>Promotions &amp; Loyalty</b>): <b>Show Promotions</b>, <b>Include Discount Codes</b> and <b>Include Order-wide Offers</b> (offers such as &ldquo;10% off your order&rdquo; that apply to every product). Promotions &amp; Loyalty is optional: without it the kiosk works as before and these settings stay hidden.</div>
+</div>
+
+<div style="margin:44px 0 0;">
+  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 6</div>
   <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">Stock in every warehouse, shelf and variant</h3>
   <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">Quantities are read live: <b>On hand</b>, and <b>Available</b> after reservations. The <b>Availability</b> panel lists each warehouse with its locations; the <b>All variants</b> tab shows every variant &times; warehouse at once &ndash; tap a row to switch to that variant. On the <b>Inventory</b> tab choose <b>Per Warehouse</b> or <b>Per Location</b>, limit the <b>Warehouses</b>, or pick exact <b>Locations</b> (children included).</p>
   <img src="ppc_07_stock_matrix.png" alt="Variants by warehouses stock matrix" style="width:100%;margin-bottom:22px;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
@@ -110,14 +121,14 @@
 </div>
 
 <div style="margin:44px 0 0;">
-  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 6</div>
+  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 7</div>
   <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">Status-only mode for public screens</h3>
   <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">Prefer not to show exact quantities? Set <b>Stock Display</b> to <b>Availability Status</b>: customers see <b>In stock</b>, <b>Low stock</b> or <b>Out of stock</b>, and the quantities are never sent to the browser. Each kiosk has its own colour, here the warehouse kiosk from the demo data.</p>
   <img src="ppc_13_status_mode.png" alt="Kiosk showing availability status per warehouse" style="width:100%;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
 </div>
 
 <div style="margin:44px 0 0;">
-  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 7</div>
+  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 8</div>
   <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">The customer&rsquo;s language, right to left included</h3>
   <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">The globe button lists the <b>Kiosk Languages</b>. The whole screen switches: interface, product names and descriptions, attribute values, price formats, and the layout direction for Arabic. Names can be searched in any kiosk language. The on-screen keyboard follows the language (Arabic, AZERTY, QWERTZ or QWERTY) with <b>ABC</b> and <b>123</b> shortcuts for references. With <b>Back to Default Language When Idle</b>, the next customer starts in your default language.</p>
   <img src="ppc_10_languages.png" alt="Language switcher on the kiosk home screen" style="width:100%;margin-bottom:22px;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
@@ -126,14 +137,14 @@
 </div>
 
 <div style="margin:44px 0 0;">
-  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 8</div>
+  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 9</div>
   <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">Welcome screen, promotions and history</h3>
   <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">While idle the kiosk shows your <b>Welcome Title</b>, a slideshow of <b>Promotions</b> (translatable captions) and the <b>Recently checked</b> products of the session, refreshed in the current language. After <b>Auto-clear After (s)</b> seconds without a touch, results are cleared &ndash; a thin bar at the top shows the countdown.</p>
   <img src="ppc_05_idle.png" alt="Kiosk welcome screen with promotions and history" style="width:100%;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
 </div>
 
 <div style="margin:44px 0 0;">
-  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 9</div>
+  <div style="font-size:13px;font-weight:700;color:#017E84;letter-spacing:1px;text-transform:uppercase;">Feature 10</div>
   <h3 style="font-size:23px;font-weight:700;margin:4px 0 8px;">Tablet, wall screen or phone</h3>
   <p style="font-size:15px;line-height:1.6;color:#555;margin:0 0 14px;">Large touch targets, landscape and portrait layouts, and a phone layout that stacks price, variants and stock.</p>
   <img src="ppc_14_mobile.png" alt="Kiosk on a phone" style="width:100%;max-width:400px;border:1px solid #e1e1e6;border-radius:10px;box-shadow:0 6px 24px rgba(30,30,60,.10);"/>
@@ -160,6 +171,9 @@
   <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>Taxes</b><br/><span style="color:#555;">With Invoicing installed, choose Tax Included or Tax Excluded; price-included taxes are handled both ways.</span></div>
   <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>No pricelist configured</b><br/><span style="color:#555;">The company&rsquo;s first pricelist is used, so a new kiosk shows prices immediately.</span></div>
   <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>Slow network</b><br/><span style="color:#555;">A new scan cancels the previous request; stock is cached 30&nbsp;s per variant and refreshed when shown again.</span></div>
+  <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>Promotions &amp; Loyalty not installed</b><br/><span style="color:#555;">The module does not depend on it: the Offers box and its settings appear only once the app is installed.</span></div>
+  <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>Promotion ended or used up</b><br/><span style="color:#555;">Expired, not yet started (end date), archived, other-company and fully used programs are not shown.</span></div>
+  <div style="flex:1 1 320px;margin:8px;padding:16px 18px;border:1px solid #e8e8ee;border-radius:12px;"><b>Code-only offers</b><br/><span style="color:#555;">Offers that need a code show the code; untick Include Discount Codes to keep them off the screen.</span></div>
 </div>
 
 <!-- ============================== SECURITY ============================== -->
@@ -180,15 +194,15 @@
 <table style="width:100%;border-collapse:collapse;font-size:15px;margin-top:12px;">
   <tbody>
     <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Odoo version</td><td style="padding:10px 14px;">16.0, Community and Enterprise</td></tr>
-    <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Depends on</td><td style="padding:10px 14px;"><code>stock</code>, <code>http_routing</code> (taxes used when <code>account</code> is installed)</td></tr>
+    <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Depends on</td><td style="padding:10px 14px;"><code>stock</code>, <code>http_routing</code> (taxes used when <code>account</code> is installed; promotions shown when <code>loyalty</code> &ndash; Promotions &amp; Loyalty &ndash; is installed)</td></tr>
     <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Python dependency</td><td style="padding:10px 14px;">None</td></tr>
     <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Menus</td><td style="padding:10px 14px;">Price Checker &rsaquo; Kiosks &middot; Price Checker &rsaquo; Configuration &rsaquo; Pricelists / Product Attributes</td></tr>
     <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Kiosk URL</td><td style="padding:10px 14px;"><code style="word-break:break-all;">/product_checker/token/&lt;token&gt;</code>, optional <code>?lang=ar_001</code></td></tr>
     <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Models</td><td style="padding:10px 14px;"><code style="word-break:break-all;">product.checker.config</code>, <code style="word-break:break-all;">product.checker.pricelist</code>, <code style="word-break:break-all;">product.checker.promo</code></td></tr>
     <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Frontend</td><td style="padding:10px 14px;">OWL application in its own asset bundle, on <code>web.frontend_layout</code>; no external library</td></tr>
     <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Translations</td><td style="padding:10px 14px;">Arabic, French (<code>.po</code> files) &ndash; add more with the standard Odoo tools</td></tr>
-    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Automated tests</td><td style="padding:10px 14px;">38: tokens, search methods, product filter, variant attribute filtering, prices per pricelist, multi-location stock (reservations, child locations, warehouse filter, status mode), public endpoints, translations, and a browser tour (scan, variant matrix, unavailable combination, stock matrix, history)</td></tr>
-    <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Demo data</td><td style="padding:10px 14px;">Variant products, 3 warehouses with shelves and stock, VIP pricelist, 2 ready kiosks, Arabic &amp; French</td></tr>
+    <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">Automated tests</td><td style="padding:10px 14px;">48: tokens, search methods, product filter, variant attribute filtering, prices per pricelist, multi-location stock (reservations, child locations, warehouse filter, status mode), public endpoints, translations, promotion offers (eligibility per variant, codes, dates, company, options), and two browser tours (scan, variant matrix, unavailable combination, stock matrix, history; Offers box)</td></tr>
+    <tr style="border-bottom:1px solid #eee;background:#fafafa;"><td style="padding:10px 14px;width:240px;color:#777;">Demo data</td><td style="padding:10px 14px;">Variant products, 3 warehouses with shelves and stock, VIP pricelist, 2 ready kiosks, Arabic &amp; French, and 3 promotions when Promotions &amp; Loyalty is installed first</td></tr>
     <tr style="border-bottom:1px solid #eee;"><td style="padding:10px 14px;width:240px;color:#777;">License</td><td style="padding:10px 14px;">LGPL-3</td></tr>
   </tbody>
 </table>
