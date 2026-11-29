@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 11:46+0000\n"
-"PO-Revision-Date: 2026-10-22 11:46+0000\n"
+"POT-Creation-Date: 2026-11-29 02:37+0000\n"
+"PO-Revision-Date: 2026-11-29 02:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,8 +17,44 @@ msgstr ""
 
 #. module: advanced_product_price_checker
 #. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "%(amount)s off %(product)s"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
 #: code:addons/advanced_product_price_checker/models/product_checker_config.py:0
 msgid "%s (copy)"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "%s off per point"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "%s off selected products"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "%s off the cheapest product"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "%s off your order"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "(max %s)"
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -93,6 +129,11 @@ msgstr ""
 #. module: advanced_product_price_checker
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
 msgid "All warehouses"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__offers_with_code
+msgid "Also show offers that need a code at checkout, together with the code."
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -194,6 +235,12 @@ msgid "Blue"
 msgstr ""
 
 #. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Buy %s"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__camera_enabled
 msgid "Camera Scanning"
 msgstr ""
@@ -251,6 +298,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/advanced_product_price_checker/static/src/xml/kiosk_app.xml:0
 msgid "Close"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+msgid "Code"
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -382,6 +435,36 @@ msgid ""
 msgstr ""
 
 #. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Free shipping"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Get %(qty)s × %(product)s free"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Get %s free"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Get %s free products"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Get a free product"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model:product.attribute,name:advanced_product_price_checker.demo_attr_giftwrap
 msgid "Gift Wrap"
 msgstr ""
@@ -452,8 +535,25 @@ msgid "In stock"
 msgstr ""
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__offers_with_code
+msgid "Include Discount Codes"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__offers_order_wide
+msgid "Include Order-wide Offers"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
 msgid "Input"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
+msgid ""
+"Install the <b>Promotions &amp; Loyalty</b> app to show its\n"
+"                                    promotions (buy X get Y, discounts, discount codes) on the kiosk."
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -571,6 +671,11 @@ msgid "Low stock"
 msgstr ""
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__loyalty_installed
+msgid "Loyalty Installed"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model:product.attribute.value,name:advanced_product_price_checker.demo_attr_size_m
 msgid "M"
 msgstr ""
@@ -621,7 +726,19 @@ msgstr ""
 #. module: advanced_product_price_checker
 #. odoo-javascript
 #: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+msgid "Offers"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
 msgid "On hand"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+msgid "On your next order:"
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -780,6 +897,11 @@ msgid "Promotions"
 msgstr ""
 
 #. module: advanced_product_price_checker
+#: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
+msgid "Promotions & Loyalty"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__kiosk_url
 msgid ""
 "Public URL of the kiosk. Anyone with this link can look up prices and stock,"
@@ -934,8 +1056,28 @@ msgid "Show Original Price"
 msgstr ""
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__show_offers
+msgid "Show Promotions"
+msgstr ""
+
+#. module: advanced_product_price_checker
 #: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__show_description
 msgid "Show Sales Description"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__offers_order_wide
+msgid ""
+"Show offers that are not limited to some products (e.g. \"10% off your "
+"order\") on every product."
+msgstr ""
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__show_offers
+msgid ""
+"Show the active Promotions & Loyalty programs that apply to the scanned "
+"product (buy X get Y, promotions, discount codes, next order coupons). "
+"Requires the Promotions & Loyalty app."
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -963,6 +1105,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
 msgid "Space"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+msgid "Spend %s or more"
 msgstr ""
 
 #. module: advanced_product_price_checker
@@ -1116,6 +1264,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
 msgid "Unit of measure:"
+msgstr ""
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+msgid "Until"
 msgstr ""
 
 #. module: advanced_product_price_checker

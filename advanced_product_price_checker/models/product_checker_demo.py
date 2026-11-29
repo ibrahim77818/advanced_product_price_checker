@@ -4,7 +4,9 @@
 import base64
 import logging
 
-from odoo import api, models
+from datetime import timedelta
+
+from odoo import api, fields, models
 from odoo.tools import file_open
 
 _logger = logging.getLogger(__name__)
@@ -150,6 +152,8 @@ class ProductCheckerConfigDemo(models.Model):
                 if translations:
                     record.update_field_translations(field_name, translations)
 
+        self._ppc_demo_offers(active_codes)
+
         kiosks = ref('demo_kiosk_main') | ref('demo_kiosk_warehouse')
         kiosks.write({
             'lang_ids': [(6, 0, Lang.search([('code', 'in', ('en_US',) + DEMO_LANGS)]).ids)],
@@ -161,3 +165,69 @@ class ProductCheckerConfigDemo(models.Model):
     def _ppc_demo_image(self, filename):
         with file_open('advanced_product_price_checker/static/img/demo/%s' % filename, 'rb') as image:
             return base64.b64encode(image.read())
+
+    @api.model
+    def _ppc_demo_offers(self, active_codes):
+        """Demo promotions, only when Promotions & Loyalty is already installed."""
+        if 'loyalty.program' not in self.env:
+            return
+        ref = lambda xmlid: self.env.ref('advanced_product_price_checker.%s' % xmlid)
+        tshirts = ref('demo_tmpl_tshirt').product_variant_ids
+        sneakers = ref('demo_tmpl_sneaker').with_context(active_test=False).product_variant_ids
+        Program = self.env['loyalty.program']
+        programs = Program.create([{
+            'name': 'T-shirt bundle',
+            'program_type': 'buy_x_get_y',
+            'rule_ids': [(0, 0, {
+                'product_ids': [(6, 0, tshirts.ids)],
+                'reward_point_mode': 'unit',
+                'reward_point_amount': 1,
+                'minimum_qty': 1,
+            })],
+            'reward_ids': [(0, 0, {
+                'reward_type': 'product',
+                'reward_product_id': ref('demo_product_bottle').id,
+                'reward_product_qty': 1,
+                'required_points': 2,
+            })],
+        }, {
+            'name': 'Sneakers week',
+            'program_type': 'promotion',
+            'date_to': fields.Date.context_today(self) + timedelta(days=30),
+            'rule_ids': [(0, 0, {
+                'product_ids': [(6, 0, sneakers.ids)],
+                'reward_point_mode': 'order',
+                'minimum_qty': 1,
+            })],
+            'reward_ids': [(0, 0, {
+                'reward_type': 'discount',
+                'discount': 15,
+                'discount_mode': 'percent',
+                'discount_applicability': 'specific',
+                'discount_product_ids': [(6, 0, sneakers.ids)],
+            })],
+        }, {
+            'name': 'Welcome offer',
+            'program_type': 'promo_code',
+            'rule_ids': [(0, 0, {
+                'mode': 'with_code',
+                'code': 'WELCOME10',
+                'reward_point_mode': 'order',
+                'minimum_amount': 100,
+            })],
+            'reward_ids': [(0, 0, {
+                'reward_type': 'discount',
+                'discount': 10,
+                'discount_mode': 'percent',
+                'discount_applicability': 'order',
+            })],
+        }])
+        names = {
+            'T-shirt bundle': {'ar_001': 'عرض التيشيرتات', 'fr_FR': 'Lot de t-shirts'},
+            'Sneakers week': {'ar_001': 'أسبوع الأحذية الرياضية', 'fr_FR': 'Semaine des baskets'},
+            'Welcome offer': {'ar_001': 'عرض الترحيب', 'fr_FR': 'Offre de bienvenue'},
+        }
+        for program in programs:
+            translations = {k: v for k, v in names[program.name].items() if k in active_codes}
+            if translations:
+                program.update_field_translations('name', translations)

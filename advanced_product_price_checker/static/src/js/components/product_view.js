@@ -27,6 +27,12 @@ export class ProductView extends Component {
         return variants.find((v) => v.id === this.props.selectedVariantId) || variants[0];
     }
 
+    /** Promotions & Loyalty offers of the selected variant. */
+    get offers() {
+        const ids = new Set(this.variant.offer_ids || []);
+        return (this.props.product.offers || []).filter((offer) => ids.has(offer.id));
+    }
+
     get hasMatrix() {
         return this.props.product.attributes.some((attribute) => attribute.values.length > 1);
     }

@@ -2,3 +2,4 @@
 from . import test_price_checker
 from . import test_controllers
 from . import test_ui
+from . import test_offers
