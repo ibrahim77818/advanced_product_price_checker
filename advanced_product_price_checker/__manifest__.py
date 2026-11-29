@@ -2,7 +2,7 @@
 # Part of advanced_product_price_checker. License LGPL-3.0 (https://www.gnu.org/licenses/lgpl-3.0.html).
 {
     'name': 'Product Price Checker Kiosk',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.1',
     'category': 'Inventory/Inventory',
     'summary': 'Token-secured, touch-friendly price checker kiosk with variant matrix, '
                'multi-pricelist prices, multi-location stock and multi-language UI',
@@ -16,6 +16,7 @@ A standalone web kiosk (no login) for retail stores and warehouses:
 * Interactive variant matrix: switching attributes updates image, prices, reference and description instantly.
 * Several pricelists per kiosk, with discount detection and tax-included / excluded display.
 * Real-time stock per warehouse or per location, plus a variants x warehouses matrix.
+* Running Promotions & Loyalty offers on the product (optional app): buy X get Y, discounts, codes.
 * Session history, idle auto-clear and promotional slideshow.
 * Multi-language kiosk with RTL support and per-language on-screen keyboard layouts.
     """,

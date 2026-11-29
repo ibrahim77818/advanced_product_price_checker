@@ -116,5 +116,37 @@ registry.category("web_tour.tours").add("advanced_product_price_checker_tour", {
             content: "History opens the product again",
             trigger: ".o_ppc_default_code:contains('PPC-RED-S')",
         },
+        {
+            content: "Search an unknown code",
+            trigger: ".o_ppc_search_input",
+            run: "edit PPCNOTHING99",
+        },
+        {
+            content: "Submit",
+            trigger: ".o_ppc_search_btn",
+            run: "click",
+        },
+        {
+            content: "Not found, with the searched code",
+            trigger: ".o_ppc_not_found .o_ppc_message_query:contains('PPCNOTHING99')",
+        },
+        {
+            content: "Type a single character",
+            trigger: ".o_ppc_search_input",
+            run: "edit Z",
+        },
+        {
+            content: "Submit",
+            trigger: ".o_ppc_search_btn",
+            run: "click",
+        },
+        {
+            content: "Only the hint is shown",
+            trigger: ".o_ppc_hint .o_ppc_hint_text",
+        },
+        {
+            content: "The previous not-found screen is gone",
+            trigger: "body:not(:has(.o_ppc_not_found)):not(:has(.o_ppc_message_query))",
+        },
     ],
 });

@@ -179,9 +179,9 @@ class ProductCheckerConfig(models.Model):
     # ==================================================================
     @api.depends('token')
     def _compute_kiosk_url(self):
-        base_url = self.get_base_url() if self else ''
         for config in self:
-            config.kiosk_url = base_url + KIOSK_ROUTE % config.token if config.token else False
+            # get_base_url() works on one record (company / website of each kiosk).
+            config.kiosk_url = config.get_base_url() + KIOSK_ROUTE % config.token if config.token else False
 
     def _compute_taxes_available(self):
         available = 'taxes_id' in self.env['product.product']._fields
@@ -568,6 +568,7 @@ class ProductCheckerConfig(models.Model):
         line_ids = set(lines.ids)
 
         prices = self._ppc_prices(variants)
+        offers, offer_map = self._ppc_offers(variants)
         variant_data = []
         for variant in variants:
             ptavs = variant.product_template_attribute_value_ids.filtered(
@@ -582,6 +583,7 @@ class ProductCheckerConfig(models.Model):
                 'image_url': self._ppc_image_url(variant, 512),
                 'image_zoom_url': self._ppc_image_url(variant, 1024),
                 'prices': prices[variant.id],
+                'offer_ids': offer_map.get(variant.id, []),
             })
 
         return {
@@ -594,6 +596,7 @@ class ProductCheckerConfig(models.Model):
             },
             'attributes': attributes,
             'variants': variant_data,
+            'offers': offers,
             'selected_variant_id': product.id,
             'stock': self._ppc_stock(product),
         }
