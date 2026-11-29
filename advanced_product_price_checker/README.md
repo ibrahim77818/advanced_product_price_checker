@@ -14,6 +14,7 @@ scan a barcode (or search) and see prices, variants and stock — no login neede
 | Variant matrix | Attribute selector (colour swatches / pills). All variants are pre-loaded, so switching updates image, prices, reference, barcode and label instantly. Unavailable combinations are flagged and jump to the closest existing variant. "Never" attributes are excluded. |
 | Prices | Several ordered pricelists per kiosk (custom translatable labels), discount badge and struck list price, tax included/excluded when Accounting is installed. Server-side formatting in the kiosk language. |
 | Stock | Real time from `stock.quant` (on hand, reserved, available): per warehouse, per location, or per configured locations (children aggregated) + a variants × warehouses matrix. "Status only" mode never sends quantities to the browser. |
+| Promotions | With Promotions & Loyalty installed (optional), an Offers box lists the buy X get Y, promotion, discount code and next order programs that apply to the selected variant, with condition, reward, code and end date, in the kiosk language. |
 | Session | History in `sessionStorage` (refreshed in the current language), idle countdown with auto-clear, optional return to the default language, promotional slideshow. |
 | Languages | Language switcher, translations through standard `.po` files (Arabic and French included), translated product data, RTL layout built on CSS logical properties. |
 
@@ -68,7 +69,7 @@ regenerate their tokens on any database reachable from outside.
 odoo-bin -d <db> -i advanced_product_price_checker --test-enable --test-tags /advanced_product_price_checker --stop-after-init
 ```
 
-39 tests: search & token logic, variant attribute filtering, prices, multi-location
+50 tests: search & token logic, variant attribute filtering, prices, multi-location
 stock calculations (reservations, child locations, warehouse filter, status mode),
 public endpoints and a browser tour (scan, variant matrix incl. unavailable
 combination, stock matrix, history).

@@ -64,6 +64,19 @@
                                     <field name="show_discount"/>
                                 </group>
                             </group>
+                            <group string="Promotions &amp; Loyalty" name="offers">
+                                <field name="loyalty_installed" invisible="1"/>
+                                <div class="alert alert-info mb-0" role="status" colspan="2"
+                                     invisible="loyalty_installed">
+                                    Install the <b>Promotions &amp; Loyalty</b> app to show its
+                                    promotions (buy X get Y, discounts, discount codes) on the kiosk.
+                                </div>
+                                <field name="show_offers" invisible="not loyalty_installed"/>
+                                <field name="offers_with_code"
+                                       invisible="not loyalty_installed or not show_offers"/>
+                                <field name="offers_order_wide"
+                                       invisible="not loyalty_installed or not show_offers"/>
+                            </group>
                         </page>
                         <page string="Search" name="search">
                             <group>

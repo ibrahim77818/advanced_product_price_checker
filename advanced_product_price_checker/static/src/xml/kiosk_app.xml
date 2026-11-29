@@ -70,6 +70,11 @@
                     <p t-else="">Check the barcode or try another search.</p>
                 </div>
 
+                <div t-elif="state.view === 'hint'" class="o_ppc_message o_ppc_hint" role="status">
+                    <i class="fa fa-keyboard-o fa-3x" aria-hidden="true"/>
+                    <p class="o_ppc_hint_text" t-esc="state.error"/>
+                </div>
+
                 <div t-elif="state.view === 'error'" class="o_ppc_message o_ppc_error">
                     <i class="fa fa-exclamation-triangle fa-3x" role="img" aria-label="Error"/>
                     <h2>Something went wrong</h2>

@@ -32,6 +32,31 @@
 
                 <PricePanel prices="variant.prices"/>
 
+                <section t-if="offers.length" class="o_ppc_offers" aria-label="Offers">
+                    <h2 class="o_ppc_offers_title"><i class="fa fa-gift o_ppc_mie" role="img" aria-label="Offers"/>Offers</h2>
+                    <ul class="o_ppc_offer_list">
+                        <li t-foreach="offers" t-as="offer" t-key="offer.id" class="o_ppc_offer"
+                            t-att-data-program-id="offer.id" t-att-data-program-type="offer.type">
+                            <div class="o_ppc_offer_name" t-esc="offer.name"/>
+                            <div class="o_ppc_offer_rule">
+                                <span t-if="offer.next_order" class="o_ppc_offer_next">On your next order:</span>
+                                <span t-if="offer.condition" class="o_ppc_offer_condition" t-esc="offer.condition"/>
+                                <i t-if="offer.condition" class="fa fa-long-arrow-right o_ppc_flip_rtl o_ppc_offer_arrow" aria-hidden="true"/>
+                                <span class="o_ppc_offer_reward" t-esc="offer.rewards.join(' · ')"/>
+                            </div>
+                            <div t-if="offer.code or offer.valid_until" class="o_ppc_offer_meta">
+                                <span t-if="offer.code" class="o_ppc_offer_code">
+                                    <span>Code</span>
+                                    <code dir="ltr" t-esc="offer.code"/>
+                                </span>
+                                <span t-if="offer.valid_until" class="o_ppc_offer_until">
+                                    <i class="fa fa-clock-o o_ppc_mie" aria-hidden="true"/>Until <t t-esc="offer.valid_until"/>
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
                 <VariantSelector t-if="hasMatrix"
                                  attributes="props.product.attributes"
                                  variants="props.product.variants"

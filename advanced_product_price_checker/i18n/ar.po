@@ -17,10 +17,52 @@ msgstr ""
 
 #. module: advanced_product_price_checker
 #. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "%(amount)s off %(product)s"
+msgstr "خصم %(amount)s على %(product)s"
+
+#. module: advanced_product_price_checker
+#. odoo-python
 #: code:addons/advanced_product_price_checker/models/product_checker_config.py:0
 #, python-format
 msgid "%s (copy)"
 msgstr "%s (نسخة)"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "%s off per point"
+msgstr "خصم %s لكل نقطة"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "%s off selected products"
+msgstr "خصم %s على منتجات مختارة"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "%s off the cheapest product"
+msgstr "خصم %s على المنتج الأرخص"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "%s off your order"
+msgstr "خصم %s على طلبك"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "(max %s)"
+msgstr "(بحد أقصى %s)"
 
 #. module: advanced_product_price_checker
 #: model:product.template,description_sale:advanced_product_price_checker.demo_tmpl_tshirt
@@ -100,6 +142,11 @@ msgstr "كل المتغيرات"
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
 msgid "All warehouses"
 msgstr "كل المستودعات"
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__offers_with_code
+msgid "Also show offers that need a code at checkout, together with the code."
+msgstr "عرض العروض التي تتطلب رمزاً عند الدفع أيضاً، مع الرمز."
 
 #. module: advanced_product_price_checker
 #: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__price_tax_mode
@@ -209,6 +256,13 @@ msgid "Blue"
 msgstr "أزرق"
 
 #. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Buy %s"
+msgstr "اشترِ %s"
+
+#. module: advanced_product_price_checker
 #: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__camera_enabled
 msgid "Camera Scanning"
 msgstr "المسح بالكاميرا"
@@ -274,6 +328,13 @@ msgstr "مسح"
 #, python-format
 msgid "Close"
 msgstr "إغلاق"
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#, python-format
+msgid "Code"
+msgstr "الرمز"
 
 #. module: advanced_product_price_checker
 #: model:product.attribute,name:advanced_product_price_checker.demo_attr_color
@@ -410,6 +471,41 @@ msgid ""
 msgstr "للمنتجات ذات المتغيرات، اعرض أيضاً مخزون كل متغير في كل مستودع."
 
 #. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Free shipping"
+msgstr "شحن مجاني"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Get %(qty)s × %(product)s free"
+msgstr "احصل على %(qty)s × %(product)s مجاناً"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Get %s free"
+msgstr "احصل على %s مجاناً"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Get %s free products"
+msgstr "احصل على %s منتجات مجانية"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Get a free product"
+msgstr "احصل على منتج مجاني"
+
+#. module: advanced_product_price_checker
 #: model:product.attribute,name:advanced_product_price_checker.demo_attr_giftwrap
 msgid "Gift Wrap"
 msgstr "تغليف هدية"
@@ -483,9 +579,28 @@ msgid "In stock"
 msgstr "متوفر"
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__offers_with_code
+msgid "Include Discount Codes"
+msgstr "تضمين رموز الخصم"
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__offers_order_wide
+msgid "Include Order-wide Offers"
+msgstr "تضمين العروض على الطلب بالكامل"
+
+#. module: advanced_product_price_checker
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
 msgid "Input"
 msgstr "الإدخال"
+
+#. module: advanced_product_price_checker
+#: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
+msgid ""
+"Install the <b>Promotions &amp; Loyalty</b> app to show its\n"
+"                                    promotions (buy X get Y, discounts, discount codes) on the kiosk."
+msgstr ""
+"ثبّت تطبيق <b>العروض والولاء</b> لعرض عروضه (اشترِ X واحصل على Y، الخصومات، "
+"رموز الخصم) على الكشك."
 
 #. module: advanced_product_price_checker
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
@@ -609,6 +724,11 @@ msgid "Low stock"
 msgstr "مخزون منخفض"
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__loyalty_installed
+msgid "Loyalty Installed"
+msgstr "تطبيق الولاء مثبت"
+
+#. module: advanced_product_price_checker
 #: model:product.attribute.value,name:advanced_product_price_checker.demo_attr_size_m
 msgid "M"
 msgstr ""
@@ -662,9 +782,25 @@ msgstr "أرقام"
 #. module: advanced_product_price_checker
 #. odoo-javascript
 #: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#, python-format
+msgid "Offers"
+msgstr "العروض"
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
 #, python-format
 msgid "On hand"
 msgstr "المتوفر فعلياً"
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#, python-format
+msgid "On your next order:"
+msgstr "على طلبك القادم:"
 
 #. module: advanced_product_price_checker
 #: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__keyboard_enabled
@@ -828,6 +964,11 @@ msgstr "مرشح المنتجات"
 #: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
 msgid "Promotions"
 msgstr "العروض الترويجية"
+
+#. module: advanced_product_price_checker
+#: model_terms:ir.ui.view,arch_db:advanced_product_price_checker.product_checker_config_view_form
+msgid "Promotions & Loyalty"
+msgstr "العروض والولاء"
 
 #. module: advanced_product_price_checker
 #: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__kiosk_url
@@ -997,9 +1138,33 @@ msgid "Show Original Price"
 msgstr "إظهار السعر الأصلي"
 
 #. module: advanced_product_price_checker
+#: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__show_offers
+msgid "Show Promotions"
+msgstr "عرض العروض الترويجية"
+
+#. module: advanced_product_price_checker
 #: model:ir.model.fields,field_description:advanced_product_price_checker.field_product_checker_config__show_description
 msgid "Show Sales Description"
 msgstr "إظهار وصف المبيعات"
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__offers_order_wide
+msgid ""
+"Show offers that are not limited to some products (e.g. \"10% off your "
+"order\") on every product."
+msgstr ""
+"عرض العروض غير المقتصرة على منتجات معينة (مثل \"خصم 10٪ على طلبك\") على كل "
+"منتج."
+
+#. module: advanced_product_price_checker
+#: model:ir.model.fields,help:advanced_product_price_checker.field_product_checker_config__show_offers
+msgid ""
+"Show the active Promotions & Loyalty programs that apply to the scanned "
+"product (buy X get Y, promotions, discount codes, next order coupons). "
+"Requires the Promotions & Loyalty app."
+msgstr ""
+"عرض برامج العروض والولاء النشطة التي تنطبق على المنتج الممسوح (اشترِ X واحصل"
+" على Y، العروض، رموز الخصم، قسائم الطلب القادم). يتطلب تطبيق العروض والولاء."
 
 #. module: advanced_product_price_checker
 #: model:product.template,description_sale:advanced_product_price_checker.demo_product_coffee_product_template
@@ -1029,6 +1194,13 @@ msgstr "حدث خطأ ما"
 #, python-format
 msgid "Space"
 msgstr "مسافة"
+
+#. module: advanced_product_price_checker
+#. odoo-python
+#: code:addons/advanced_product_price_checker/models/product_checker_offers.py:0
+#, python-format
+msgid "Spend %s or more"
+msgstr "أنفق %s أو أكثر"
 
 #. module: advanced_product_price_checker
 #: model:product.template,name:advanced_product_price_checker.demo_product_bottle_product_template
@@ -1201,6 +1373,13 @@ msgstr "الإجمالي"
 #, python-format
 msgid "Unit of measure:"
 msgstr "وحدة القياس:"
+
+#. module: advanced_product_price_checker
+#. odoo-javascript
+#: code:addons/advanced_product_price_checker/static/src/xml/product_view.xml:0
+#, python-format
+msgid "Until"
+msgstr "حتى"
 
 #. module: advanced_product_price_checker
 #: model:product.template,name:advanced_product_price_checker.demo_tmpl_sneaker
